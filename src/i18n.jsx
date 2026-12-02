@@ -43,6 +43,13 @@ rows.push(
   ["તમારી તારીખ માટે ઉપલબ્ધ સુવિધા, સમય અને વ્યવસ્થા પુષ્ટિ કરો.", "Confirm facilities, timings, and arrangements for your date.", "अपनी तारीख के लिए सुविधाओं, समय और व्यवस्था की पुष्टि करें।"],
   ["શ્રી ગણેશ ફાર્મ · મોટા વરાછા", "Shree Ganesha Farm · Mota Varachha", "श्री गणेश फार्म · मोटा वराछा"],
   ["શ્રી ગણેશ ફાર્મનું પ્રવેશદ્વાર", "The entrance to Shree Ganesha Farm", "श्री गणेश फार्म का प्रवेशद्वार"],
+  ["ફાર્મની ઝલક", "A glimpse of the farm", "फार्म की एक झलक"],
+  ["એક ઉજવણીની", "A celebration,", "एक उत्सव की"],
+  ["નાની ઝલક.", "up close.", "छोटी-सी झलक।"],
+  ["લાઇટથી સજાયેલું પ્રવેશદ્વાર અને ફાર્મની લોન—આ વિડિયોમાં એક પ્રસંગની ઝલક જુઓ.", "The illuminated entrance and farm lawn—see a little of the celebration in this video.", "रोशनी से सजा प्रवेशद्वार और फार्म का लॉन—इस वीडियो में आयोजन की एक झलक देखें।"],
+  ["ફાર્મની લોન · સાંજની ઉજવણી.", "The farm lawn · an evening celebration.", "फार्म का लॉन · शाम का उत्सव।"],
+  ["શ્રી ગણેશ ફાર્મની ઉજવણીનો વિડિયો", "A celebration at Shree Ganesha Farm", "श्री गणेश फार्म में उत्सव का वीडियो"],
+  ["તમારું browser વિડિયો ચલાવી શકતું નથી.", "Your browser cannot play this video.", "आपका ब्राउज़र यह वीडियो नहीं चला सकता।"],
 );
 
 export const languages = [
