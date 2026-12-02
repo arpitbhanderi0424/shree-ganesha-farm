@@ -68,6 +68,85 @@ function Photo({
   } = useLocale();
   return <figure className={`photo ${className}`}><img src={image(file)} alt={t(alt)} loading="lazy" />{caption && <figcaption><Trans>{caption}</Trans></figcaption>}</figure>;
 }
+function InstallAppPromo() {
+  const { language } = useLocale();
+  const [installPrompt, setInstallPrompt] = useState(null);
+  const [showInstructions, setShowInstructions] = useState(false);
+  const [installed, setInstalled] = useState(false);
+  const copy = {
+    gu: {
+      eyebrow: "તમારા ફોનમાં",
+      title: "ફ્રીમાં app ઉમેરો",
+      body: "ફાર્મની websiteને home screen પરથી appની જેમ ખોલો. કોઈ Play Store account કે feeની જરૂર નથી.",
+      button: "Install app",
+      android: "Android: Chromeમાં ⋮ ખોલો અને ‘Install app’ અથવા ‘Add to Home screen’ પસંદ કરો.",
+      iphone: "iPhone: Safariમાં Share દબાવો અને ‘Add to Home Screen’ પસંદ કરો.",
+      other: "બીજા browserમાં આ website ખૂલે છે; app ઉમેરવાનો વિકલ્પ ન દેખાય તો Chrome (Android) અથવા Safari (iPhone) અજમાવો.",
+      done: "App તમારા ફોનમાં ઉમેરાઈ ગઈ છે.",
+    },
+    en: {
+      eyebrow: "ON YOUR PHONE",
+      title: "Add the app for free",
+      body: "Open the farm website like an app from your home screen. No Play Store account or fee is needed.",
+      button: "Install app",
+      android: "Android: Open ⋮ in Chrome and choose ‘Install app’ or ‘Add to Home screen’.",
+      iphone: "iPhone: In Safari, tap Share, then choose ‘Add to Home Screen’.",
+      other: "The website works in other browsers too. If you don’t see an install option, try Chrome on Android or Safari on iPhone.",
+      done: "The app has been added to your phone.",
+    },
+    hi: {
+      eyebrow: "आपके फ़ोन पर",
+      title: "ऐप मुफ़्त में जोड़ें",
+      body: "फ़ार्म की वेबसाइट को होम स्क्रीन से ऐप की तरह खोलें। Play Store खाते या शुल्क की ज़रूरत नहीं है।",
+      button: "ऐप इंस्टॉल करें",
+      android: "Android: Chrome में ⋮ खोलें और ‘Install app’ या ‘Add to Home screen’ चुनें।",
+      iphone: "iPhone: Safari में Share दबाएँ, फिर ‘Add to Home Screen’ चुनें।",
+      other: "वेबसाइट दूसरे ब्राउज़र में भी खुलेगी। Install विकल्प न दिखे तो Android पर Chrome या iPhone पर Safari आज़माएँ।",
+      done: "ऐप आपके फ़ोन में जोड़ दी गई है।",
+    },
+  }[language];
+
+  useEffect(() => {
+    if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone) setInstalled(true);
+    const onPrompt = (event) => {
+      event.preventDefault();
+      setInstallPrompt(event);
+    };
+    const onInstalled = () => setInstalled(true);
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  async function handleInstall() {
+    if (!installPrompt) {
+      setShowInstructions((open) => !open);
+      return;
+    }
+    await installPrompt.prompt();
+    const result = await installPrompt.userChoice;
+    if (result?.outcome === "accepted") setInstalled(true);
+    setInstallPrompt(null);
+  }
+
+  return <section className="install-promo wrap" aria-label={copy.title}>
+    <div className="install-promo-mark"><BrandMark /></div>
+    <div className="install-promo-copy">
+      <p className="eyebrow">{copy.eyebrow}</p>
+      <h2>{installed ? copy.done : copy.title}</h2>
+      {!installed && <p>{copy.body}</p>}
+    </div>
+    {!installed && <button className="button button-coral install-promo-button" type="button" onClick={handleInstall}>{copy.button} <span aria-hidden="true">↗</span></button>}
+    {showInstructions && !installed && <div className="install-promo-help">
+      <p>{copy.android}</p>
+      <p>{copy.iphone}</p>
+      <p>{copy.other}</p>
+    </div>}
+  </section>;
+}
 function Home() {
   const { t } = useLocale();
   return <>
@@ -82,6 +161,7 @@ function Home() {
         <a className="button button-outline" href={`https://wa.me/${PHONE}?text=${encodeURIComponent(t("નમસ્તે, અમારો પ્રસંગ છે—તારીખ ઉપલબ્ધતા જણાવશો?"))}`} target="_blank" rel="noreferrer"><Trans>WhatsApp પર વાત કરો</Trans> ↗</a>
       </>}
     />
+    <InstallAppPromo />
     <div className="occasion-ribbon"><span><Trans>સગાઈ</Trans></span><b><Trans>✳</Trans></b><span><Trans>મહેંદી</Trans></span><b><Trans>✳</Trans></b><span><Trans>સંગીત</Trans></span><b><Trans>✳</Trans></b><span><Trans>લગ્ન</Trans></span><b><Trans>✳</Trans></b><span><Trans>રિસેપ્શન</Trans></span><b><Trans>✳</Trans></b><span><Trans>તમારી ઉજવણી</Trans></span></div>
     <section className="home-intro wrap section-pad"><div className="home-intro-copy"><p className="eyebrow"><Trans>આંગણું તમારું</Trans></p><h2><Trans>પહેલી મુલાકાતથી</Trans><br /><Trans>મંડપ સુધી.</Trans></h2><p><Trans>ઉજવણીનો દિવસ અનેક નાની નાની યાદોથી બને છે. શ્રી ગણેશ ફાર્મમાં ખુલ્લી લોન, ઓળખીતું આતિથ્ય અને તમારા પરિવારની રીત પ્રમાણે ગોઠવાયેલી જગ્યા—બધું એક જ સરનામે.</Trans></p><a className="text-link" href="#/about"><Trans>અમારી ઓળખ </Trans><span><Trans>↗</Trans></span></a></div><Photo file="farm-entry.webp" alt="વેલીઓથી ઘેરાયેલો શ્રી ગણેશ ફાર્મનો પ્રવેશ" caption="લીલાછમ પ્રવેશ · મોટા વરાછા" className="intro-photo" /></section>
     <section className="farm-film section-pad"><div className="wrap farm-film-grid"><div className="farm-film-copy"><p className="eyebrow"><Trans>ફાર્મની ઝલક</Trans></p><h2><Trans>એક ઉજવણીની</Trans><br/><Trans>નાની ઝલક.</Trans></h2><p><Trans>લાઇટથી સજાયેલું પ્રવેશદ્વાર અને ફાર્મની લોન—આ વિડિયોમાં એક પ્રસંગની ઝલક જુઓ.</Trans></p><span className="film-caption"><Trans>ફાર્મની લોન · સાંજની ઉજવણી.</Trans></span></div><div className="farm-film-frame"><video controls playsInline preload="metadata" poster={image("farm-evening-poster.jpg")} aria-label={t("શ્રી ગણેશ ફાર્મની ઉજવણીનો વિડિયો")}><source src={`${import.meta.env.BASE_URL}videos/farm-evening.mp4`} type="video/mp4"/><Trans>તમારું browser વિડિયો ચલાવી શકતું નથી.</Trans></video></div></div></section>
