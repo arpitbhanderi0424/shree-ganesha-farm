@@ -17,7 +17,7 @@ function routeFromHash() {
 }
 
 function BrandMark() {
-  return <span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="30" fill="#124a48" stroke="#dfc574"/><path d="M24 18 28 13l4 4 4-4 4 5-2 5H26l-2-5Z" fill="#dfc574"/><path d="M26 25c-5-5-12-3-12 3 0 4 4 7 10 5m14-8c5-5 12-3 12 3 0 4-4 7-10 5" stroke="#dfc574" strokeWidth="2"/><path d="M25 24c4-3 10-3 14 0v12c0 5-3 8-7 8s-7-3-7-8V24Z" fill="#faf5e9" stroke="#dfc574"/><circle cx="28.5" cy="31" r="1" fill="#124a48"/><circle cx="35.5" cy="31" r="1" fill="#124a48"/><path d="M32 42c0 6 7 6 7 1 0-2-1-3-3-4" stroke="#124a48" strokeWidth="2.5" strokeLinecap="round"/></svg></span>;
+  return <span className="brand-mark"><img src={image("shree-ganesha-farm-logo.jpeg")} alt="" /></span>;
 }
 
 function Header({ page }) {
