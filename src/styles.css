@@ -29,3 +29,5 @@
 @media(max-width:380px){.wrap{width:calc(100% - 32px)}.page-hero h1{font-size:45px}.occasion-ribbon{gap:6px 9px}.home-photo-pair .photo{height:245px}.home-photo-pair .photo:nth-child(2){height:207px;margin-top:38px}.form-pair{grid-template-columns:1fr}.contact-details{grid-template-columns:1fr}.contact-details>div:first-child{grid-row:auto}.footer-inner{grid-template-columns:1fr}.footer-brand-block{grid-column:auto}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .brand-mark{background:#17130e;box-shadow:0 0 0 1px #dfc574}.brand-mark img{width:100%;height:100%;object-fit:cover}
+
+.map-card{display:block;padding:0;background:#e5eadb}.map-card iframe{display:block;width:100%;height:100%;border:0}.map-card .map-label{position:absolute;z-index:1;bottom:0;left:0}
