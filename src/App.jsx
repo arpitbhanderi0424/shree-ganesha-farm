@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const PHONE = "919712767466";
 const ADDRESS = "The Sheraton Tower, Outer Ring Road, Mota Varachha, Surat";
