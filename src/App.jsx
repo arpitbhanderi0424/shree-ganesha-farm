@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import { LocaleProvider, Trans, languages, useLocale } from "./i18n.jsx";
 const PHONE = "919712767466";
 const ADDRESS = "Shree Ganesha Farm, Outer Ring Rd, near the Sheraton Tower, Surat, Gujarat 394107";
@@ -137,6 +138,8 @@ function InstallAppPromo() {
     if (result?.outcome === "accepted") setInstalled(true);
     setInstallPrompt(null);
   }
+
+  if (Capacitor.isNativePlatform()) return null;
 
   return <section className="install-promo wrap" aria-label={copy.title}>
     <div className="install-promo-mark"><BrandMark /></div>
