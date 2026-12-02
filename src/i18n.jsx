@@ -50,6 +50,20 @@ rows.push(
   ["ફાર્મની લોન · સાંજની ઉજવણી.", "The farm lawn · an evening celebration.", "फार्म का लॉन · शाम का उत्सव।"],
   ["શ્રી ગણેશ ફાર્મની ઉજવણીનો વિડિયો", "A celebration at Shree Ganesha Farm", "श्री गणेश फार्म में उत्सव का वीडियो"],
   ["તમારું browser વિડિયો ચલાવી શકતું નથી.", "Your browser cannot play this video.", "आपका ब्राउज़र यह वीडियो नहीं चला सकता।"],
+  ["WhatsApp પર વાત કરો", "Talk to us on WhatsApp", "WhatsApp पर बात करें"],
+  ["નમસ્તે, અમારો પ્રસંગ છે—તારીખ ઉપલબ્ધતા જણાવશો?", "Hello, I’m planning an event. Could you share date availability?", "नमस्ते, हमारा आयोजन है—क्या तारीख की उपलब्धता बता सकते हैं?"],
+  ["ઝડપી જવાબો", "Quick answers", "कुछ ज़रूरी जवाब"],
+  ["મુલાકાત પહેલાં પૂછો.", "Before you visit.", "आने से पहले पूछें।"],
+  ["સ્થળ, મુલાકાત અને આયોજન વિશે સામાન્ય પ્રશ્નો.", "A few common questions about the venue, visits, and planning.", "जगह, मुलाक़ात और योजना से जुड़े कुछ सवाल।"],
+  ["ફાર્મનું સરનામું શું છે?", "Where is the farm?", "फार्म कहाँ है?"],
+  ["આ શ્રી ગણેશ ફાર્મનું સરનામું છે:", "This is the address of Shree Ganesha Farm:", "श्री गणेश फार्म का पता यह है:"],
+  ["મુલાકાતનો સમય શું છે?", "When can I visit?", "मुलाक़ात का समय क्या है?"],
+  ["તારીખની ઉપલબ્ધતા કેવી રીતે પૂછું?", "How do I check date availability?", "तारीख की उपलब्धता कैसे पूछें?"],
+  ["ક્ષમતા અને સુવિધાઓ ક્યાંથી પુષ્ટિ કરું?", "How can I confirm capacity and facilities?", "क्षमता और सुविधाओं की पुष्टि कैसे करें?"],
+  ["Google Maps માં સરનામું ખોલો ↗", "Open the address in Google Maps ↗", "Google Maps में पता खोलें ↗"],
+  ["દરરોજ સવારે 8:30 થી રાત્રે 8 વાગ્યા સુધી. આવતાં પહેલાં ફોન કરીને સમયની પુષ્ટિ કરો.", "Daily, 8:30 am to 8 pm. Please call ahead to confirm your visit.", "रोज़ सुबह 8:30 से रात 8 बजे तक। आने से पहले फोन करके समय पक्का कर लें।"],
+  ["સંપર્ક પેજનું ફોર્મ તમારી વિગતો સાથે WhatsApp ખોલે છે. ત્યાંથી પસંદગીની તારીખ મોકલો.", "The contact form opens WhatsApp with your details. Send your preferred date there.", "संपर्क फ़ॉर्म आपकी जानकारी के साथ WhatsApp खोलता है। वहाँ अपनी पसंद की तारीख भेजें।"],
+  ["ક્ષમતા અને ઉપલબ્ધ સુવિધાઓ પ્રસંગ તથા તારીખ પ્રમાણે બદલાઈ શકે છે. વિગતો માટે સીધો સંપર્ક કરો.", "Capacity and available facilities can vary by event and date. Contact the farm to confirm details.", "क्षमता और उपलब्ध सुविधाएँ आयोजन और तारीख के अनुसार बदल सकती हैं। विवरण की पुष्टि के लिए सीधे संपर्क करें।"],
 );
 
 export const languages = [
