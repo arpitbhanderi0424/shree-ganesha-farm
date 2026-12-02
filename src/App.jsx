@@ -79,6 +79,8 @@ function InstallAppPromo() {
       title: "ફ્રીમાં app ઉમેરો",
       body: "ફાર્મની websiteને home screen પરથી appની જેમ ખોલો. કોઈ Play Store account કે feeની જરૂર નથી.",
       button: "Install app",
+      apk: "Android APK download કરો",
+      apkNote: "APK ફક્ત Android માટે છે. iPhone માટે ઉપરની install સૂચનાઓ વાપરો.",
       android: "Android: Chromeમાં ⋮ ખોલો અને ‘Install app’ અથવા ‘Add to Home screen’ પસંદ કરો.",
       iphone: "iPhone: Safariમાં Share દબાવો અને ‘Add to Home Screen’ પસંદ કરો.",
       other: "બીજા browserમાં આ website ખૂલે છે; app ઉમેરવાનો વિકલ્પ ન દેખાય તો Chrome (Android) અથવા Safari (iPhone) અજમાવો.",
@@ -89,6 +91,8 @@ function InstallAppPromo() {
       title: "Add the app for free",
       body: "Open the farm website like an app from your home screen. No Play Store account or fee is needed.",
       button: "Install app",
+      apk: "Download Android APK",
+      apkNote: "The APK is for Android only. On iPhone, use the install instructions above.",
       android: "Android: Open ⋮ in Chrome and choose ‘Install app’ or ‘Add to Home screen’.",
       iphone: "iPhone: In Safari, tap Share, then choose ‘Add to Home Screen’.",
       other: "The website works in other browsers too. If you don’t see an install option, try Chrome on Android or Safari on iPhone.",
@@ -99,6 +103,8 @@ function InstallAppPromo() {
       title: "ऐप मुफ़्त में जोड़ें",
       body: "फ़ार्म की वेबसाइट को होम स्क्रीन से ऐप की तरह खोलें। Play Store खाते या शुल्क की ज़रूरत नहीं है।",
       button: "ऐप इंस्टॉल करें",
+      apk: "Android APK डाउनलोड करें",
+      apkNote: "APK केवल Android के लिए है। iPhone पर ऊपर दिए गए install निर्देश अपनाएँ।",
       android: "Android: Chrome में ⋮ खोलें और ‘Install app’ या ‘Add to Home screen’ चुनें।",
       iphone: "iPhone: Safari में Share दबाएँ, फिर ‘Add to Home Screen’ चुनें।",
       other: "वेबसाइट दूसरे ब्राउज़र में भी खुलेगी। Install विकल्प न दिखे तो Android पर Chrome या iPhone पर Safari आज़माएँ।",
@@ -140,6 +146,10 @@ function InstallAppPromo() {
       {!installed && <p>{copy.body}</p>}
     </div>
     {!installed && <button className="button button-coral install-promo-button" type="button" onClick={handleInstall}>{copy.button} <span aria-hidden="true">↗</span></button>}
+    <div className="install-apk">
+      <a href={`${import.meta.env.BASE_URL}downloads/shree-ganesha-farm.apk`} download="Shree-Ganesha-Farm.apk">{copy.apk} <span aria-hidden="true">↓</span></a>
+      <small>{copy.apkNote}</small>
+    </div>
     {showInstructions && !installed && <div className="install-promo-help">
       <p>{copy.android}</p>
       <p>{copy.iphone}</p>

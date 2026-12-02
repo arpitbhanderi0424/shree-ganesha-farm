@@ -24,7 +24,7 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   const url = new URL(request.url);
-  if (request.method !== "GET" || url.origin !== self.location.origin || request.destination === "video") return;
+  if (request.method !== "GET" || url.origin !== self.location.origin || request.destination === "video" || url.pathname.toLowerCase().endsWith(".apk")) return;
 
   if (request.mode === "navigate") {
     event.respondWith(
