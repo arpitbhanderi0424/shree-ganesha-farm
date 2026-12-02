@@ -182,6 +182,27 @@ function Site() {
     window.addEventListener("hashchange", change);
     return () => window.removeEventListener("hashchange", change);
   }, []);
+  useEffect(() => {
+    const prefersLessMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersLessMotion || !("IntersectionObserver" in window)) return;
+    const sections = [...document.querySelectorAll("#main-content > section:not(.page-hero)")];
+    if (!sections.length) return;
+    document.documentElement.classList.add("has-scroll-reveal");
+    sections.forEach((section, index) => {
+      section.classList.add("scroll-reveal");
+      section.style.transitionDelay = `${Math.min(index, 5) * 55}ms`;
+    });
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -28px 0px" });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [page]);
   const Current = pages[page] || Home;
   useEffect(() => {
     document.title = `${t(routes.find(([, key]) => key === page)?.[0] || "હોમ")} | ${t("શ્રી ગણેશ ફાર્મ")}`;
