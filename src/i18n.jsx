@@ -41,6 +41,8 @@ rows.push(
   ["પરિવાર માટે રૂમની ઉપલબ્ધતા અને ઉપયોગની વિગતો જાણો.", "Ask about room availability and use for your family.", "परिवार के लिए कमरों की उपलब्धता और उपयोग के बारे में पूछें।"],
   ["સમય અને સુવિધાઓ", "Timings and facilities", "समय और सुविधाएँ"],
   ["તમારી તારીખ માટે ઉપલબ્ધ સુવિધા, સમય અને વ્યવસ્થા પુષ્ટિ કરો.", "Confirm facilities, timings, and arrangements for your date.", "अपनी तारीख के लिए सुविधाओं, समय और व्यवस्था की पुष्टि करें।"],
+  ["CCTV કેમેરા", "CCTV cameras", "CCTV कैमरे"],
+  ["ફાર્મમાં સુરક્ષા માટે CCTV સુવિધા ઉપલબ્ધ છે. વ્યવસ્થાની વિગતો માટે પૂછો.", "CCTV is available at the farm for added security. Contact us for details about the setup.", "अतिरिक्त सुरक्षा के लिए फ़ार्म में CCTV उपलब्ध है। व्यवस्था की जानकारी के लिए संपर्क करें।"],
   ["શ્રી ગણેશ ફાર્મ · મોટા વરાછા", "Shree Ganesha Farm · Mota Varachha", "श्री गणेश फार्म · मोटा वराछा"],
   ["શ્રી ગણેશ ફાર્મનું પ્રવેશદ્વાર", "The entrance to Shree Ganesha Farm", "श्री गणेश फार्म का प्रवेशद्वार"],
   ["ફાર્મની ઝલક", "A glimpse of the farm", "फार्म की एक झलक"],
